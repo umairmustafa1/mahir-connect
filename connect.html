@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://uzycirqetocvkqgarefo.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Connect Mahir</title>
+<style>
+  :root { color-scheme: light dark; font: 17px/1.45 system-ui, sans-serif; }
+  body { max-width: 24rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  label { display: block; margin-top: 1rem; }
+  input, button { box-sizing: border-box; width: 100%; font: inherit; padding: .75rem; border-radius: .6rem; margin-top: .35rem; }
+  input { border: 1px solid GrayText; background: Field; color: FieldText; }
+  button { border: 0; margin-top: 1.25rem; background: #0a7d4b; color: #fff; font-weight: 600; cursor: pointer; }
+  button.secondary { background: none; color: inherit; margin-top: .5rem; }
+  button:disabled { opacity: .6; cursor: default; }
+  #error { color: light-dark(#b00020, #ff8a8a); }
+</style>
+</head>
+<body>
+<main>
+  <form id="sign-in">
+    <h1>Connect Mahir</h1>
+    <p>Sign in with the same account as your Watch.</p>
+    <label>Email <input id="email" type="email" autocomplete="username" required autofocus></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+  <section id="consent" hidden>
+    <h1>Allow <span id="client"></span>?</h1>
+    <p>Signed in as <strong id="account"></strong>.</p>
+    <p>It will be able to:</p>
+    <ul>
+      <li>see and change your workout plan and equipment</li>
+      <li>see your workouts, including your heart rate and calories</li>
+    </ul>
+    <p>You'll return to <strong id="destination"></strong>. Only allow this if you just asked to connect it.</p>
+    <button id="approve">Allow</button>
+    <button id="deny" class="secondary">Don't allow</button>
+  </section>
+  <p id="error" role="alert"></p>
+</main>
+<script src="connect.js"></script>
+</body>
+</html>
